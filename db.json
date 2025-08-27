@@ -1,0 +1,100 @@
+{
+  "registros": [
+    {
+      "id": "1",
+      "nombre": "Juan Perez",
+      "area": "Producción",
+      "tipoVehiculo": "Automovil",
+      "placa": "ABC123",
+      "color": "Rojo"
+    },
+    {
+      "id": "2",
+      "nombre": "Maria Gomez",
+      "area": "Contabilidad",
+      "tipoVehiculo": "Automovil",
+      "placa": "XYZ789",
+      "color": "Negro"
+    },
+    {
+      "id": "3",
+      "nombre": "Carlos Lopez",
+      "area": "Recursos Humanos",
+      "tipoVehiculo": "Moto",
+      "placa": "MOTO456",
+      "color": "Azul"
+    },
+    {
+      "id": "4",
+      "nombre": "Ana Torres",
+      "area": "Finanzas",
+      "tipoVehiculo": "Moto",
+      "placa": "MOTO456",
+      "color": "Azul"
+    },
+    {
+      "id": "4",
+      "nombre": "Ana Torres",
+      "area": "Finanzas",
+      "tipoVehiculo": "Automovil",
+      "placa": "SEDAN123",
+      "color": "Gris"
+    },
+    {
+      "id": "5",
+      "nombre": "Luis Martinez",
+      "area": "IT",
+      "tipoVehiculo": "Automovil",
+      "placa": "CAMION123",
+      "color": "Verde"
+    },
+    {
+      "id": "6",
+      "nombre": "Laura Sanchez",
+      "area": "Logística",
+      "tipoVehiculo": "Automovil",
+      "placa": "SUV123",
+      "color": "Blanco"
+    },
+    {
+      "id": "7",
+      "nombre": "Pedro Ramirez",
+      "area": "Ventas",
+      "tipoVehiculo": "Automovil",
+      "placa": "PEDRO123",
+      "color": "Rojo"
+    },
+    {
+      "id": "8",
+      "nombre": "Sofia Torres",
+      "area": "Marketing",
+      "tipoVehiculo": "Automovil",
+      "placa": "SOFIA123",
+      "color": "Negro"
+    },
+    {
+      "id": "9",
+      "nombre": "Diego Martin",
+      "area": "IT",
+      "tipoVehiculo": "Automovil",
+      "placa": "DIEGO123",
+      "color": "Azul"
+    },
+    {
+      "id": "10",
+      "nombre": "Valentina Ruiz",
+      "area": "Finanzas",
+      "tipoVehiculo": "Moto",
+      "placa": "VALENTINA123",
+      "color": "Gris"
+    },
+    {
+      "id": 11,
+      "nombre": "Kimberly Rosas",
+      "area": "Finanzas",
+      "tipoVehiculo": "automovil",
+      "placa": "8458RTY",
+      "color": "Azul"
+    }
+  ]
+}

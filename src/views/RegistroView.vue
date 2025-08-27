@@ -74,94 +74,14 @@
 <script>
 import EditarRegistro from "../components/EditarRegistro.vue";
 import NuevoRegistroView from "../components/NuevoRegistroView.vue";
+import axios from "axios";
 
 export default {
     name: "RegistroView",
     data() {
         return {
             title: "Registros de Estacionamiento",
-            registros: [
-                {
-                    id: 1,
-                    nombre: "Juan Perez",
-                    area: "Ventas",
-                    tipoVehiculo: "Automovil",
-                    placa: "ABC123",
-                    color: "Rojo"
-                },
-                {
-                    id: 2,
-                    nombre: "Maria Gomez",
-                    area: "Marketing",
-                    tipoVehiculo: "Automovil",
-                    placa: "XYZ789",
-                    color: "Negro"
-                },
-                {
-                    id: 3,
-                    nombre: "Carlos Lopez",
-                    area: "Recursos Humanos",
-                    tipoVehiculo: "Moto",
-                    placa: "MOTO456",
-                    color: "Azul"
-                },
-                {
-                    id: 4,
-                    nombre: "Ana Torres",
-                    area: "Finanzas",
-                    tipoVehiculo: "Automovil",
-                    placa: "SEDAN123",
-                    color: "Gris"
-                },
-                {
-                    id: 5,
-                    nombre: "Luis Martinez",
-                    area: "IT",
-                    tipoVehiculo: "Automovil",
-                    placa: "CAMION123",
-                    color: "Verde"
-                },
-                {
-                    id: 6,
-                    nombre: "Laura Sanchez",
-                    area: "Logística",
-                    tipoVehiculo: "Automovil",
-                    placa: "SUV123",
-                    color: "Blanco"
-                },
-                {
-                    id: 7,
-                    nombre: "Pedro Ramirez",
-                    area: "Ventas",
-                    tipoVehiculo: "Automovil",
-                    placa: "PEDRO123",
-                    color: "Rojo"
-                },
-                {
-                    id: 8,
-                    nombre: "Sofia Torres",
-                    area: "Marketing",
-                    tipoVehiculo: "Automovil",
-                    placa: "SOFIA123",
-                    color: "Negro"
-                },
-                {
-                    id: 9,
-                    nombre: "Diego Martin",
-                    area: "IT",
-                    tipoVehiculo: "Automovil",
-                    placa: "DIEGO123",
-                    color: "Azul"
-                },
-                {
-                    id: 10,
-                    nombre: "Valentina Ruiz",
-                    area: "Finanzas",
-                    tipoVehiculo: "Moto",
-                    placa: "VALENTINA123",
-                    color: "Gris"
-                }
-            ],
+            registros: [],
             modalBootstrapInstance: null,
             registroSeleccionado: null,
             indiceSeleccionado: 0,
@@ -185,7 +105,15 @@ export default {
             } else {
                 console.error("No se encontró la referencia al modal.");
             }
-        });    
+        });
+        
+        axios.get('http://localhost:3000/registros')
+            .then(response => {
+                this.registros = response.data;
+            })
+            .catch(error => {
+                console.error("Error al obtener los registros:", error);
+            });
     },
     methods: {
         nuevoRegistro() {
@@ -216,16 +144,27 @@ export default {
         },
         guardarEdicion(registroEditado) {
             console.log("Registro editado:", registroEditado);
-
-            this.registros[this.indiceSeleccionado] = registroEditado;
-            this.cerrarRegistro();
+            axios.put(`http://localhost:3000/registros/${registroEditado.id}`, registroEditado)
+                .then(response => {
+                    this.registros[this.indiceSeleccionado] = response.data;
+                    this.cerrarRegistro();
+                })
+                .catch(error => {
+                    console.error("Error al guardar la edición del registro:", error);
+                });
         },
         agregarNuevoRegistro($event) {
-            const maxId = Math.max(...this.registros.map(registro => registro.id));
+            const maxId = this.registros.length ? Math.max(...this.registros.map(registro => registro.id)) : 0;
             $event['id'] = maxId + 1;
-            this.registros.push($event);
-            console.log($event);
-            this.cerrarRegistro();
+            
+            axios.post('http://localhost:3000/registros', $event)
+                .then(response => {
+                    this.registros.push(response.data);
+                    this.cerrarRegistro();
+                })
+                .catch(error => {
+                    console.error("Error al agregar el nuevo registro:", error);
+                });
         }
     },
     computed: {
